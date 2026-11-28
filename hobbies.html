@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hobbies | John Carlo F. Flor</title>
+<style>
+  :root {
+    --bg:#f3f6f1; --ink:#1d2b24; --muted:#55645b; --accent:#1f6f5c; --accent-soft:#d6e8e0; --card:#ffffff;
+    --coral:#e8735a; --gold:#76e75a; --blue:#3b82b6; --blob:#fbe9d0;
+    --deep1:#14493c; --deep2:#1f6f5c; --shadow:0 6px 18px rgba(20,73,60,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#121b17; --ink:#e8f0ea; --muted:#9fb2a7; --accent:#5fc4a8; --accent-soft:#1d2f28; --card:#1a2621;
+      --coral:#f0907b; --gold:#f0be4d; --blue:#6aaedb; --blob:#2a2418; --shadow:0 6px 18px rgba(0,0,0,.45);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif; color: var(--ink); line-height: 1.7;
+    background:
+      radial-gradient(circle at 8% 0%, var(--accent-soft), transparent 38%),
+      radial-gradient(circle at 100% 35%, var(--blob), transparent 36%),
+      var(--bg);
+  }
+  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  /* Header and navigation */
+  header { position: sticky; top: 0; z-index: 10; background: linear-gradient(120deg, var(--deep1), var(--deep2)); border-bottom: 4px solid var(--gold); box-shadow: var(--shadow); }
+  nav { max-width: 1000px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { font-weight: bold; font-size: 1.25rem; color: #fff; text-decoration: none; letter-spacing: .5px; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+  nav a.link { display: block; padding: 6px 13px; border-radius: 999px; color: rgba(255,255,255,.92); text-decoration: none; font-family: system-ui, sans-serif; font-size: .92rem; transition: background .2s; }
+  nav a.link:hover { background: rgba(255,255,255,.2); }
+  nav a.active { background: #fff; color: var(--deep1); font-weight: 600; }
+
+  /* Content */
+  main { max-width: 1000px; margin: 0 auto; padding: 48px 24px 40px; animation: rise .6s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin-bottom: 16px; }
+  h1::after { content: ""; display: block; width: 80px; height: 6px; margin-top: 12px; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--coral), var(--gold)); }
+  h2 { font-size: 1.4rem; margin: 40px 0 14px; padding-left: 14px; border-left: 6px solid var(--coral); color: var(--accent); }
+  h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  p { color: var(--muted); font-size: 1.05rem; margin-bottom: 12px; max-width: 70ch; }
+
+  /* Hobby cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .card { --c: var(--accent); background: var(--card); border-top: 6px solid var(--c); border-radius: 12px; padding: 18px 22px 22px; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; }
+  .card:nth-child(4n+2) { --c: var(--coral); }
+  .card:nth-child(4n+3) { --c: var(--gold); }
+  .card:nth-child(4n+4) { --c: var(--blue); }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 12px 26px rgba(20,73,60,.22); }
+  .card h3 { color: var(--c); }
+  .card p { margin-bottom: 0; font-size: 1rem; }
+
+  /* Photos (polaroid style) */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
+  figure { background: var(--card); padding: 10px 10px 0; border-radius: 6px; box-shadow: var(--shadow); transform: rotate(var(--r, 0deg)); transition: transform .25s, box-shadow .25s; }
+  figure:nth-child(odd) { --r: -1.5deg; }
+  figure:nth-child(even) { --r: 1.5deg; }
+  figure:hover { transform: rotate(0) scale(1.04); box-shadow: 0 14px 30px rgba(20,73,60,.28); }
+  figure img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 3px; background: var(--accent-soft); color: var(--muted); font-family: system-ui, sans-serif; font-size: .85rem; }
+  figcaption { padding: 12px 6px 16px; color: var(--muted); font-size: .98rem; }
+  figcaption strong { display: block; color: var(--coral); }
+
+  footer { margin-top: 40px; text-align: center; padding: 26px 24px; background: linear-gradient(120deg, var(--deep1), var(--deep2)); border-top: 4px solid var(--gold); color: rgba(255,255,255,.85); font-family: system-ui, sans-serif; font-size: .9rem; }
+
+  @media (max-width: 720px) { nav { justify-content: center; } header { position: static; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main navigation">
+    <a class="brand" href="index.html">John Carlo F. Flor</a>
+    <ul>
+      <li><a class="link" href="index.html">Home</a></li>
+      <li><a class="link" href="about.html">About</a></li>
+      <li><a class="link active" href="hobbies.html" aria-current="page">Hobbies</a></li>
+      <li><a class="link" href="gallery.html">Gallery</a></li>
+      <li><a class="link" href="favorites.html">Favorites</a></li>
+      <li><a class="link" href="dreams.html">Dreams</a></li>
+      <li><a class="link" href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1>My Hobbies and Interests</h1>
+  <p>These are the things I love doing when I have free time.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Reading</h3>
+      <p>I love reading book.</p>
+    </div>
+    <div class="card">
+      <h3>Movies and TV series</h3>
+      <p>I enjoy watching movies and series with great stories. My favorite genre is Thriller and Mystery.</p>
+    </div>
+    <div class="card">
+      <h3>Online games</h3>
+      <p>I play online games. My go-to game is Mobile Legends and Genshin Impact but right now, I rarely play online games now.</p>
+    </div>
+    <div class="card">
+      <h3>Sports and physical activities</h3>
+      <p>I like staying active by playing badminton and walking.</p>
+    </div>
+    <div class="card">
+      <h3>Music</h3>
+      <p>I enjoy listening to OPM and soft music, especially while studying or relaxing.</p>
+    </div>
+    <div class="card">
+      <h3>Food</h3>
+      <p>I like foods that are sweet and sour.</p>
+    </div>
+    <div class="card">
+      <h3>Travel and outdoors</h3>
+      <p>I want to explore new places and enjoy the outdoors, like Baguio City.</p>
+    </div>
+  </div>
+
+  <h2>Photos</h2>
+  <div class="gallery">
+    <figure>
+      <img src="images/gallery photos/Hobbies/Book.jpg" alt="">
+      <figcaption><strong>Book</strong></figcaption>
+    </figure>
+    <figure>
+      <img src="images/gallery photos/Hobbies/Movie.png" alt="">
+      <figcaption><strong>Movie</strong></figcaption>
+    </figure>
+    <figure>
+      <img src="images/gallery photos/Hobbies/Game.png" alt="">
+      <figcaption><strong>Games</strong></figcaption>
+    </figure>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 John Carlo F. Flor. All rights reserved.
+</footer>
+
+</body>
+</html>
+
+
+
+

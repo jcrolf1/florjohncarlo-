@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | John Carlo F. Flor</title>
+<style>
+  :root {
+    --bg:#f3f6f1; --ink:#1d2b24; --muted:#55645b; --accent:#1f6f5c; --accent-soft:#d6e8e0; --card:#ffffff;
+    --coral:#000000; --gold:#76e75a; --blob:#fbe9d0;
+    --deep1:#14493c; --deep2:#1f6f5c; --shadow:0 6px 18px rgba(20,73,60,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#121b17; --ink:#e8f0ea; --muted:#9fb2a7; --accent:#5fc4a8; --accent-soft:#1d2f28; --card:#1a2621;
+      --coral:#000000; --gold:#76e75a; --blob:#2a2418; --shadow:0 6px 18px rgba(0,0,0,.45);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif; color: var(--ink); line-height: 1.7;
+    background:
+      radial-gradient(circle at 8% 0%, var(--accent-soft), transparent 38%),
+      radial-gradient(circle at 100% 35%, var(--blob), transparent 36%),
+      var(--bg);
+  }
+  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  /* Header and navigation */
+  header { position: sticky; top: 0; z-index: 10; background: linear-gradient(120deg, var(--deep1), var(--deep2)); border-bottom: 4px solid var(--gold); box-shadow: var(--shadow); }
+  nav { max-width: 1000px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { font-weight: bold; font-size: 1.25rem; color: #fff; text-decoration: none; letter-spacing: .5px; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+  nav a.link { display: block; padding: 6px 13px; border-radius: 999px; color: rgba(255,255,255,.92); text-decoration: none; font-family: system-ui, sans-serif; font-size: .92rem; transition: background .2s; }
+  nav a.link:hover { background: rgba(255,255,255,.2); }
+  nav a.active { background: #fff; color: var(--deep1); font-weight: 600; }
+
+  /* Content */
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 40px; animation: rise .6s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin-bottom: 16px; }
+  h1::after { content: ""; display: block; width: 80px; height: 6px; margin-top: 12px; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--coral), var(--gold)); }
+  h2 { font-size: 1.4rem; margin: 40px 0 14px; padding-left: 14px; border-left: 6px solid var(--coral); color: var(--accent); }
+  p { color: var(--muted); font-size: 1.05rem; margin-bottom: 12px; max-width: 70ch; }
+
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 28px; background: var(--card); border-radius: 12px; border-left: 6px solid var(--gold); padding: 20px 24px; box-shadow: var(--shadow); }
+  dt { font-weight: bold; color: var(--accent); }
+  dd { color: var(--muted); }
+
+  ul.plain { list-style: none; background: var(--card); border-radius: 12px; padding: 16px 22px; box-shadow: var(--shadow); color: var(--muted); }
+  ul.plain li { position: relative; padding-left: 26px; margin-bottom: 8px; }
+  ul.plain li:last-child { margin-bottom: 0; }
+  ul.plain li::before { content: ""; position: absolute; left: 0; top: .6em; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); }
+  ul.plain strong { color: var(--ink); }
+
+  footer { margin-top: 40px; text-align: center; padding: 26px 24px; background: linear-gradient(120deg, var(--deep1), var(--deep2)); border-top: 4px solid var(--gold); color: rgba(255,255,255,.85); font-family: system-ui, sans-serif; font-size: .9rem; }
+
+  @media (max-width: 720px) {
+    nav { justify-content: center; }
+    header { position: static; }
+    dl { grid-template-columns: 1fr; gap: 2px; }
+    dd { margin-bottom: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main navigation">
+    <a class="brand" href="index.html">John Carlo F. Flor</a>
+    <ul>
+      <li><a class="link" href="index.html">Home</a></li>
+      <li><a class="link active" href="about.html" aria-current="page">About</a></li>
+      <li><a class="link" href="hobbies.html">Hobbies</a></li>
+      <li><a class="link" href="gallery.html">Gallery</a></li>
+      <li><a class="link" href="favorites.html">Favorites</a></li>
+      <li><a class="link" href="dreams.html">Dreams</a></li>
+      <li><a class="link" href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1>About Me</h1>
+ 
+  <h2>The Basics</h2>
+  <dl>
+    <dt>Full name</dt><dd>John Carlo F. Flor</dd>
+    <dt>Nickname</dt><dd>Jc or Flor </dd>
+    <dt>Age</dt><dd>18 years old</dd>
+    <dt>Hometown</dt><dd>Dagatan, Dolores, Quezon</dd>
+  </dl>
+
+  <h2>Educational Background</h2>
+  <ul class="plain">
+    <li><strong>College:</strong> Laguna State Polytechnic University, San Pablo City, Laguna (BSIT)</li>
+    <li><strong>Senior high school:</strong> Dagatan National High School</li>
+    <li><strong>Junior high school:</strong> Dagatan National High School</li>
+    <li><strong>Elementary:</strong> Don Eulogio Capino Eleementary School</li>
+  </ul>
+
+  <h2>Personal Background and Experiences</h2>
+  <p>
+    I am a college student from LSPU (Info Tech) 
+  </p>
+
+  <h2>Interesting Facts About Me</h2>
+  <ul class="plain">
+    <li>I enjoy reading.</li>
+    <li>I love watching movies.</li>
+    <li>I like playing online games to relax after a long day of school.</li>
+    <li>I like playing badminton.</li>
+  </ul>
+</main>
+
+<footer>
+  &copy; 2026 John Carlo F. Flor. All rights reserved.
+</footer>
+
+</body>
+</html>

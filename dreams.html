@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Dreams and Bucket List | John Carlo F. Flor</title>
+<style>
+  :root {
+    --green-dark: #14493b;
+    --green: #1f7a64;
+    --lime: #5ee03a;
+    --coral: #e2674f;
+    --ink: #1f2d29;
+    --muted: #4f5f5a;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: var(--ink); line-height: 1.6;
+    background:
+      radial-gradient(circle at 100% 40%, #fbe6d3 0%, rgba(251,230,211,0) 45%),
+      linear-gradient(100deg, #d9ebe4 0%, #f3f5f0 55%, #f6f3ec 100%);
+    background-attachment: fixed;
+  }
+  a:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+  .navbar { background: linear-gradient(90deg, var(--green-dark), var(--green)); border-bottom: 4px solid var(--lime); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  .navbar .inner { max-width: 960px; margin: 0 auto; padding: .7rem 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; }
+  .brand { color: #fff; font-weight: bold; font-size: 1.35rem; text-decoration: none; }
+  .navbar ul { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+  .navbar a.link { color: #fff; text-decoration: none; padding: .45rem .9rem; border-radius: 999px; font-size: .95rem; }
+  .navbar a.link:hover { background: rgba(255,255,255,.18); }
+  .navbar a.active { background: #fff; color: var(--green-dark); font-weight: 600; }
+
+  main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 3rem 1rem 4rem; }
+  h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); margin: 0; line-height: 1.1; }
+  .bar { width: 80px; height: 5px; border-radius: 4px; margin: .8rem 0 1.2rem; background: linear-gradient(90deg, var(--green), var(--coral), var(--lime)); }
+  .intro { color: var(--muted); font-size: 1.1rem; margin: 0 0 2rem; }
+  h2 { color: var(--green-dark); font-size: 1.7rem; margin: 3rem 0 1rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.4rem; }
+  .card { background: #fff; border-radius: 6px; padding: 1.2rem 1.3rem; box-shadow: 0 6px 18px rgba(20,73,59,.15); transform: rotate(-1deg); transition: transform .2s; }
+  .card:nth-child(even) { transform: rotate(.8deg); }
+  .card:hover { transform: rotate(0) translateY(-4px); }
+  .card h3 { color: var(--coral); margin: 0 0 .3rem; font-size: 1.15rem; }
+  .card p { margin: 0; color: var(--muted); }
+  .emoji { font-size: 2rem; display: block; margin-bottom: .3rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .7rem; padding: 0; margin: 0; list-style: none; }
+  .chips li { background: #fff; border: 2px solid var(--lime); color: var(--green-dark); padding: .5rem 1.1rem; border-radius: 999px; box-shadow: 0 4px 12px rgba(20,73,59,.12); }
+
+  .checklist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .8rem; }
+  .checklist li { background: #fff; border-radius: 8px; padding: .8rem 1rem .8rem 3rem; position: relative; box-shadow: 0 4px 12px rgba(20,73,59,.12); }
+  .checklist li::before { content: ""; position: absolute; left: 1rem; top: 1.05rem; width: 1.1rem; height: 1.1rem; border: 2px solid var(--green); border-radius: 4px; }
+  .checklist li.done::before { background: var(--lime); border-color: var(--green-dark); }
+  .checklist li.done::after { content: "✓"; position: absolute; left: 1.2rem; top: .7rem; font-size: .85rem; font-weight: bold; color: var(--green-dark); }
+
+  .future { background: #fff; border-left: 6px solid var(--lime); border-radius: 0 10px 10px 0; padding: 1.5rem 1.6rem; box-shadow: 0 6px 18px rgba(20,73,59,.12); font-size: 1.1rem; }
+  .future p { margin: 0 0 .8rem; }
+  .future p:last-child { margin: 0; }
+
+  .site-footer { background: linear-gradient(90deg, var(--green-dark), var(--green)); border-top: 4px solid var(--lime); color: #e6f2ee; text-align: center; padding: 1.2rem; font-family: "Segoe UI", Arial, sans-serif; font-size: .9rem; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="inner">
+    <a class="brand" href="index.html">John Carlo F. Flor</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a class="link" href="index.html">Home</a></li>
+        <li><a class="link" href="about.html">About</a></li>
+        <li><a class="link" href="hobbies.html">Hobbies</a></li>
+        <li><a class="link" href="gallery.html">Gallery</a></li>
+        <li><a class="link" href="favorites.html">Favorites</a></li>
+        <li><a class="link active" href="dreams.html" aria-current="page">Dreams</a></li>
+        <li><a class="link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>My Dreams and Bucket List</h1>
+  <div class="bar"></div>
+  <p class="intro">The goals I'm working toward and the experiences I hope to have someday.</p>
+
+  <h2>Career Goals</h2>
+  <div class="grid">
+    <article class="card"><span class="emoji" aria-hidden="true">🎓</span><h3>Finish College</h3><p>Graduate with a degree and make my family proud.</p></article>
+    <article class="card"><span class="emoji" aria-hidden="true">💻</span><h3>Build a Career in IT</h3><p>Become a skilled web developer and work on real projects.</p></article>
+    <article class="card"><span class="emoji" aria-hidden="true">🚀</span><h3>Grow and Lead</h3><p>Keep learning and someday lead my own team or business.</p></article>
+  </div>
+
+  <h2>Dream Destinations</h2>
+  <div class="grid">
+    <article class="card"><span class="emoji" aria-hidden="true">🗼</span><h3>Japan</h3><p>Cherry blossoms, temples, and the food.</p></article>
+
+    <article class="card"><span class="emoji" aria-hidden="true">🗽</span><h3>United States</h3><p>See the big cities and national parks.</p></article>
+    <article class="card"><span class="emoji" aria-hidden="true">🌋</span><h3>Iceland</h3><p>Waterfalls, glaciers, and the northern lights.</p></article>
+  </div>
+
+  <h2>Skills I Want to Learn</h2>
+  <ul class="chips">
+    <li>Advanced web development</li>
+    <li>Public speaking</li>
+    <li>Managing money</li>
+  </ul>
+
+  <h2>Personal Achievements to Reach</h2>
+  <ul class="checklist">
+    <li class="done">Finish Senior High School</li>
+    <li>Graduate from college</li>
+    <li>Get my first job</li>
+    <li>Help my family live more comfortably</li>
+    <li>Build my own house someday</li>
+    <li>Buy anything that I want</li>
+  </ul>
+
+  <h2>Bucket List Experiences</h2>
+  <ul class="checklist">
+    <li>Solo travel</li>
+    <li>Watch a live concert of my favorite artist</li>
+    <li>Go on a road trip with friends</li>
+    <li>Travel to different countries</li>
+  </ul>
+
+  <h2>My Future Self</h2>
+  <div class="future">
+    <p>In ten years, I see myself as a hardworking professional with a stable career in technology and be a successful for his job.</p>
+</main>
+
+<footer class="site-footer">© 2026 John Carlo F. Flor. All rights reserved.</footer>
+
+</body>
+</html>

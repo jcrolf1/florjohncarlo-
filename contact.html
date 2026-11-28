@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Me | John Carlo F. Flor</title>
+<style>
+  :root {
+    --green-dark: #14493b;
+    --green: #1f7a64;
+    --lime: #5ee03a;
+    --coral: #e2674f;
+    --ink: #1f2d29;
+    --muted: #4f5f5a;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: var(--ink); line-height: 1.6;
+    background:
+      radial-gradient(circle at 100% 40%, #fbe6d3 0%, rgba(251,230,211,0) 45%),
+      linear-gradient(100deg, #d9ebe4 0%, #f3f5f0 55%, #f6f3ec 100%);
+    background-attachment: fixed;
+  }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+  .navbar { background: linear-gradient(90deg, var(--green-dark), var(--green)); border-bottom: 4px solid var(--lime); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  .navbar .inner { max-width: 960px; margin: 0 auto; padding: .7rem 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; }
+  .brand { color: #fff; font-weight: bold; font-size: 1.35rem; text-decoration: none; }
+  .navbar ul { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+  .navbar a.link { color: #fff; text-decoration: none; padding: .45rem .9rem; border-radius: 999px; font-size: .95rem; }
+  .navbar a.link:hover { background: rgba(255,255,255,.18); }
+  .navbar a.active { background: #fff; color: var(--green-dark); font-weight: 600; }
+
+  main { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 3rem 1rem 4rem; }
+  h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); margin: 0; line-height: 1.1; }
+  .bar { width: 80px; height: 5px; border-radius: 4px; margin: .8rem 0 1.2rem; background: linear-gradient(90deg, var(--green), var(--coral), var(--lime)); }
+  .intro { color: var(--muted); font-size: 1.1rem; margin: 0 0 2rem; }
+
+  .layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.6rem; align-items: start; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+  .card { background: #fff; border-radius: 8px; padding: 1.5rem; box-shadow: 0 6px 18px rgba(20,73,59,.15); }
+  .card h2 { color: var(--coral); font-size: 1.3rem; margin: 0 0 .8rem; }
+  .info p { margin: 0 0 1rem; color: var(--muted); }
+  .info strong { display: block; color: var(--green-dark); }
+  .info a { color: var(--green); }
+
+  .socials { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .6rem; font-family: "Segoe UI", Arial, sans-serif; }
+  .socials a { display: block; text-decoration: none; color: var(--green-dark); border: 2px solid var(--lime); border-radius: 999px; padding: .5rem 1rem; transition: background .2s; }
+  .socials a:hover { background: var(--lime); }
+
+  form { display: grid; gap: 1rem; font-family: "Segoe UI", Arial, sans-serif; }
+  label { display: block; font-weight: 600; color: var(--green-dark); margin-bottom: .3rem; }
+  input, textarea { width: 100%; font: inherit; padding: .7rem .9rem; border: 2px solid #cfe0da; border-radius: 8px; background: #fafdfb; color: var(--ink); }
+  input:focus, textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(94,224,58,.35); }
+  textarea { min-height: 150px; resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  button { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 600; background: var(--green-dark); color: #fff; padding: .8rem 1.8rem; border-radius: 999px; border-bottom: 4px solid var(--lime); transition: background .2s; }
+  button:hover { background: var(--green); }
+  #status { margin: 0; font-weight: 600; color: var(--green-dark); }
+
+  .site-footer { background: linear-gradient(90deg, var(--green-dark), var(--green)); border-top: 4px solid var(--lime); color: #e6f2ee; text-align: center; padding: 1.2rem; font-family: "Segoe UI", Arial, sans-serif; font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="inner">
+    <a class="brand" href="index.html">John Carlo F. Flor</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a class="link" href="index.html">Home</a></li>
+        <li><a class="link" href="about.html">About</a></li>
+        <li><a class="link" href="hobbies.html">Hobbies</a></li>
+        <li><a class="link" href="gallery.html">Gallery</a></li>
+        <li><a class="link" href="favorites.html">Favorites</a></li>
+        <li><a class="link" href="dreams.html">Dreams</a></li>
+        <li><a class="link active" href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Contact Me</h1>
+  <div class="bar"></div>
+  <p class="intro">Have a question or just want to say hi? Send me a message and I'll get back to you.</p>
+
+  <div class="layout">
+    <aside class="card info">
+      <h2>Get in Touch</h2>
+      <p>0326-1111@lspu.edu.ph</p>
+      <h2>Find Me Online</h2>
+      <ul class="socials">
+        <a target="_blank" rel="noopener">FB: John Carlo Flor</a>
+       <a target="_blank" rel="noopener">Instagram: jcflo.r</a>
+      </ul>
+    </aside>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Send a Message</h2>
+      <form id="contact-form">
+        <div class="row">
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div>
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit">Send Message</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">© 2026 John Carlo F. Flor. All rights reserved.</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value;
+    document.getElementById('status').textContent = 'Thank you, ' + name + '! Your message has been sent.';
+    this.reset();
+  });
+</script>
+
+</body>
+</html>

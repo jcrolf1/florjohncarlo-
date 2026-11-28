@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | John Carlo F. Flor</title>
+<style>
+  :root {
+    --bg:#f3f6f1; --ink:#1d2b24; --muted:#55645b; --accent:#1f6f5c; --accent-soft:#d6e8e0; --card:#ffffff;
+    --coral:#e8735a; --gold:#76e75a; --blob:#fbe9d0;
+    --deep1:#14493c; --deep2:#1f6f5c; --shadow:0 6px 18px rgba(20,73,60,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#121b17; --ink:#e8f0ea; --muted:#9fb2a7; --accent:#5fc4a8; --accent-soft:#1d2f28; --card:#1a2621;
+      --coral:#f0907b; --gold:#76e75a; --blob:#2a2418; --shadow:0 6px 18px rgba(0,0,0,.45);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif; color: var(--ink); line-height: 1.7;
+    background:
+      radial-gradient(circle at 8% 0%, var(--accent-soft), transparent 38%),
+      radial-gradient(circle at 100% 35%, var(--blob), transparent 36%),
+      var(--bg);
+  }
+  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  /* Header and navigation */
+  header { position: sticky; top: 0; z-index: 10; background: linear-gradient(120deg, var(--deep1), var(--deep2)); border-bottom: 4px solid var(--gold); box-shadow: var(--shadow); }
+  nav { max-width: 1000px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { font-weight: bold; font-size: 1.25rem; color: #fff; text-decoration: none; letter-spacing: .5px; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+  nav a.link { display: block; padding: 6px 13px; border-radius: 999px; color: rgba(255,255,255,.92); text-decoration: none; font-family: system-ui, sans-serif; font-size: .92rem; transition: background .2s; }
+  nav a.link:hover { background: rgba(255,255,255,.2); }
+  nav a.active { background: #fff; color: var(--deep1); font-weight: 600; }
+
+  /* Content */
+  main { max-width: 1000px; margin: 0 auto; padding: 48px 24px 40px; animation: rise .6s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin-bottom: 16px; }
+  h1::after { content: ""; display: block; width: 80px; height: 6px; margin-top: 12px; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--coral), var(--gold)); }
+  p { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; max-width: 70ch; }
+
+  /* Photos (polaroid style) */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 30px; }
+  figure { background: var(--card); padding: 10px 10px 0; border-radius: 6px; box-shadow: var(--shadow); transform: rotate(var(--r, 0deg)); transition: transform .25s, box-shadow .25s; }
+  figure:nth-child(odd) { --r: -1.5deg; }
+  figure:nth-child(even) { --r: 1.5deg; }
+  figure:hover { transform: rotate(0) scale(1.04); box-shadow: 0 14px 30px rgba(20,73,60,.28); }
+  figure img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 3px; background: var(--accent-soft); color: var(--muted); font-family: system-ui, sans-serif; font-size: .85rem; }
+  figcaption { padding: 12px 6px 16px; color: var(--muted); font-size: .98rem; }
+  figcaption strong { display: block; color: var(--coral); font-size: 1.05rem; }
+
+  footer { margin-top: 40px; text-align: center; padding: 26px 24px; background: linear-gradient(120deg, var(--deep1), var(--deep2)); border-top: 4px solid var(--gold); color: rgba(255,255,255,.85); font-family: system-ui, sans-serif; font-size: .9rem; }
+
+  @media (max-width: 720px) { nav { justify-content: center; } header { position: static; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main navigation">
+    <a class="brand" href="index.html">John Carlo F. Flor</a>
+    <ul>
+      <li><a class="link" href="index.html">Home</a></li>
+      <li><a class="link" href="about.html">About</a></li>
+      <li><a class="link" href="hobbies.html">Hobbies</a></li>
+      <li><a class="link active" href="gallery.html" aria-current="page">Gallery</a></li>
+      <li><a class="link" href="favorites.html">Favorites</a></li>
+      <li><a class="link" href="dreams.html">Dreams</a></li>
+      <li><a class="link" href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1>My Gallery</h1>
+  <p>A collection of photos from the moments and people that matter most to me.</p>
+
+  <div class="gallery">
+    <figure>
+      <img src="images/gallery photos/Childhood Memories.png" alt="Childhood photo of John Carlo">
+      <figcaption><strong>Childhood memories</strong>Me as a kid.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/gallery photos/With family.jpg" alt="With my family">
+      <figcaption><strong>Family</strong>With my family during New Year.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/gallery photos/With friends.jpg" alt="With my friends">
+      <figcaption><strong>Friends</strong>Hanging out with my friends.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/gallery photos/School Activities.jpg" alt="School event">
+      <figcaption><strong>School activities</strong>Taken during Senior High School.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/gallery photos/Travel.jpg" alt="Trip photo">
+      <figcaption><strong>Travel</strong>My trip to Tagaytay.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/gallery photos/Birthday celebration.jpg" alt="Celebration">
+      <figcaption><strong>Celebrations</strong>Celebrating my birthday.</figcaption>
+    </figure>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 John Carlo F. Flor. All rights reserved.
+</footer>
+
+</body>
+</html>
